@@ -8,7 +8,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📊 EduPro Instructor Performance & Course Quality Dashboard")
+st.title("EduPro Instructor Performance & Course Quality Dashboard")
 
 @st.cache_data
 def load_data():
@@ -21,7 +21,7 @@ def load_data():
 
 df = load_data()
 
-st.sidebar.header("🔎 Filters")
+st.sidebar.header(" Filters")
 
 expertise_filter = st.sidebar.multiselect(
     "Select Expertise",
@@ -46,7 +46,7 @@ filtered_df = df[
     (df["TeacherRating"].between(rating_range[0], rating_range[1]))
 ]
 
-st.subheader("📌 Key Performance Indicators")
+st.subheader(" Key Performance Indicators")
 
 col1, col2, col3, col4 = st.columns(4)
 
@@ -55,7 +55,7 @@ col2.metric("Avg Course Rating", round(filtered_df["CourseRating"].mean(), 2))
 col3.metric("Total Instructors", filtered_df["TeacherID"].nunique())
 col4.metric("Total Enrollments", filtered_df.shape[0])
 
-st.subheader("🏆 Instructor Performance Leaderboard")
+st.subheader(" Instructor Performance Leaderboard")
 
 leaderboard = (
     filtered_df.groupby("TeacherName")["TeacherRating"]
@@ -65,7 +65,7 @@ leaderboard = (
 
 st.dataframe(leaderboard.reset_index())
 
-st.subheader("📈 Experience vs Instructor Rating")
+st.subheader(" Experience vs Instructor Rating")
 
 fig1, ax1 = plt.subplots()
 sns.scatterplot(
@@ -77,7 +77,7 @@ sns.scatterplot(
 ax1.set_title("Experience vs Instructor Rating")
 st.pyplot(fig1)
 
-st.subheader("📉 Instructor Rating vs Course Rating")
+st.subheader(" Instructor Rating vs Course Rating")
 
 fig2, ax2 = plt.subplots()
 sns.regplot(
@@ -89,7 +89,7 @@ sns.regplot(
 ax2.set_title("Instructor Rating vs Course Rating")
 st.pyplot(fig2)
 
-st.subheader("🔥 Course Quality Heatmap")
+st.subheader(" Course Quality Heatmap")
 
 heatmap_data = filtered_df.pivot_table(
     values="CourseRating",
@@ -103,7 +103,7 @@ sns.heatmap(heatmap_data, annot=True, cmap="coolwarm", ax=ax3)
 ax3.set_title("Average Course Rating by Category & Level")
 st.pyplot(fig3)
 
-st.subheader("🎓 Expertise-wise Performance")
+st.subheader(" Expertise-wise Performance")
 
 fig4, ax4 = plt.subplots()
 sns.barplot(
@@ -116,7 +116,7 @@ ax4.set_xticklabels(ax4.get_xticklabels(), rotation=45)
 ax4.set_title("Expertise vs Course Rating")
 st.pyplot(fig4)
 
-st.subheader("👥 Enrollment Impact by Instructor Rating")
+st.subheader(" Enrollment Impact by Instructor Rating")
 
 filtered_df["InstructorTier"] = pd.cut(
     filtered_df["TeacherRating"],
